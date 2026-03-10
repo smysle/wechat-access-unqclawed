@@ -139,7 +139,8 @@ export class QClawAPI {
   async generateContactLink(openKfId: string): Promise<QClawApiResponse> {
     return this.post("data/4018/forward", {
       guid: this.guid,
-      user_id: this.userId,
+      // Server requires user_id as a number, not a string
+      user_id: Number(this.userId) || this.userId,
       open_id: openKfId,
       contact_type: "open_kfid",
     });

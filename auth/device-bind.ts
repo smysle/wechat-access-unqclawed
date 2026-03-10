@@ -96,11 +96,22 @@ export async function performDeviceBinding(options: DeviceBindOptions): Promise<
   }
 
   const linkData = linkResult.data as Record<string, unknown>;
-  const contactUrl =
-    (nested(linkData, "url") as string) ||
-    (nested(linkData, "data", "url") as string) ||
-    (nested(linkData, "resp", "url") as string) ||
-    "";
+  // The response can be nested in various ways depending on the server version:
+  // data.url, data.resp.url, data.data.resp.url, resp.url, etc.
+  // Also check for "link" as an alternative key name.
+  const extractUrl = (obj: Record<string, unknown>): string => {
+    const resp = (obj?.resp ?? obj?.data?.resp ?? obj) as Record<string, unknown> | undefined;
+    return (
+      (resp?.url as string) ||
+      (resp?.link as string) ||
+      (obj?.url as string) ||
+      (obj?.link as string) ||
+      (nested(obj, "data", "url") as string) ||
+      (nested(obj, "data", "link") as string) ||
+      ""
+    );
+  };
+  const contactUrl = extractUrl(linkData);
 
   if (!contactUrl) {
     const msg = "服务端未返回客服链接 URL";
