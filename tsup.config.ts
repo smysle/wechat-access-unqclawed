@@ -8,7 +8,6 @@ export default defineConfig({
   clean: true,
   // bundle all dependencies into a single file
   noExternal: [
-    "ws",
     "fast-xml-parser",
     "undici",
     "zod",

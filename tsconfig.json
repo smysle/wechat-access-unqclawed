@@ -16,7 +16,6 @@
   },
   "include": [
     "index.ts",
-    "http/**/*.ts",
     "websocket/**/*.ts",
     "auth/**/*.ts",
     "common/**/*.ts"
